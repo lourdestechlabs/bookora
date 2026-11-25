@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <defs>
+    <linearGradient id="vendra-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#6366f1" />
+      <stop offset="50%" stopColor="#4f46e5" />
+      <stop offset="100%" stopColor="#3730a3" />
+    </linearGradient>
+    <linearGradient id="vendra-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#06b6d4" />
+      <stop offset="50%" stopColor="#3b82f6" />
+      <stop offset="100%" stopColor="#6366f1" />
+    </linearGradient>
+    <linearGradient id="vendra-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stopColor="#f43f5e" />
+      <stop offset="100%" stopColor="#fb923c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon (monogram V) -->
+  <g transform="translate(10, 8) scale(1.1)">
+    <path d="M6 8 L18 34 C19 36 21 36 22 34 L27 22 L17 14 L6 8 Z" fill="url(#vendra-grad-1)" />
+    <path d="M34 8 L22 34 C21 36 19 36 18 34 L21 26 L30 14 L34 8 Z" fill="url(#vendra-grad-2)" />
+    <polygon points="20,12 25,20 20,29 15,20" fill="url(#vendra-accent)" opacity="0.95" />
+  </g>
+
+  <!-- Typography -->
+  <text x="65" y="32" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="900" fill="#0f172a" letter-spacing="2">VENDRA</text>
+  <text x="66" y="45" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="7.5" font-weight="800" fill="#4f46e5" letter-spacing="2.5">BY LOURDES TECHLABS</text>
+</svg>

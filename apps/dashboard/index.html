@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vendra by Lourdes Techlabs Admin</title>
+  </head>
+  <body>
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('spree-admin-theme');
+          const mode = stored === 'light' || stored === 'dark' ? stored : 'system';
+          const dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (_) {
+          /* localStorage unavailable */
+        }
+      })();
+    </script>
+    <script>
+      // Replace the dashboard package's stock wordmark on the public login
+      // screen while keeping its authentication flow and dashboard intact.
+      const brandLogin = () => {
+        document.querySelectorAll('img[alt*="spree" i], img[src*="logo" i]').forEach((image) => {
+          image.src = "/vendra-logo.svg";
+          image.alt = "Vendra by Lourdes Techlabs";
+        });
+        document.querySelectorAll("svg").forEach((svg) => {
+          if (/\bspree\b/i.test(svg.textContent || "")) {
+            const image = document.createElement("img");
+            image.src = "/vendra-logo.svg";
+            image.alt = "Vendra by Lourdes Techlabs";
+            svg.replaceWith(image);
+          }
+        });
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (/\bspree\b/i.test(node.nodeValue || "")) {
+            node.nodeValue = node.nodeValue.replace(/\bspree\b/gi, "Vendra");
+          }
+        }
+      };
+      new MutationObserver(brandLogin).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

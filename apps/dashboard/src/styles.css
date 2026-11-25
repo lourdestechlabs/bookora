@@ -1,0 +1,22 @@
+/* CSS entry. The Spree stylesheet chain provides Tailwind v4 layers, design
+ * tokens, and base styles; `spreeDashboardPlugin()` appends `@source`
+ * directives here at build time so Tailwind scans every Spree dashboard
+ * package and installed plugin for class usage.
+ *
+ * Add your own styles below the import. */
+
+@import "@spree/dashboard/styles.css";
+
+@theme {
+  --color-primary-50: #f7fafc;
+  --color-primary-100: #e8f1fa;
+  --color-primary-200: #cfe8fb;
+  --color-primary-300: #7ec1f0;
+  --color-primary-400: #58a5e6;
+  --color-primary-500: #2e86de;
+  --color-primary-600: #0f6fc2;
+  --color-primary-700: #1e3a61;
+  --color-primary-800: #0b1f3a;
+  --color-primary-900: #0b1f3a;
+  --color-primary-950: #07111f;
+}
